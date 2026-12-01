@@ -17,6 +17,7 @@ import petshop.decorator.LimpezaOuvidosDecorator;
 import petshop.decorator.PerfumeDecorator;
 
 import petshop.factory.BanhoFactory;
+import petshop.factory.ConsultaVeterinariaFactory;
 import petshop.factory.ServicoFactory;
 import petshop.factory.TosaFactory;
 import petshop.factory.TosaHigienicaFactory;
@@ -217,8 +218,9 @@ public class Main {
         System.out.println("1 - Banho");
         System.out.println("2 - Tosa");
         System.out.println("3 - Tosa Higiênica");
+        System.out.println("4 - Consulta Veterinária");
 
-        int opcao = lerInteiro("Escolha o serviço: ", 1, 3);
+        int opcao = lerInteiro("Escolha o serviço: ", 1, 4);
 
         ServicoFactory factory;
 
@@ -234,6 +236,10 @@ public class Main {
 
             case 3:
                 factory = new TosaHigienicaFactory();
+                break;
+
+            case 4:
+                factory = new ConsultaVeterinariaFactory();
                 break;
 
             default:
