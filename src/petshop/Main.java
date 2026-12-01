@@ -1,4 +1,3 @@
-
 package petshop;
 
 import java.time.LocalDateTime;
@@ -14,6 +13,7 @@ import java.util.Set;
 import petshop.decorator.CorteUnhasDecorator;
 import petshop.decorator.EscovacaoDentesDecorator;
 import petshop.decorator.HidratacaoDecorator;
+import petshop.decorator.LimpezaOuvidosDecorator;
 import petshop.decorator.PerfumeDecorator;
 
 import petshop.factory.BanhoFactory;
@@ -257,9 +257,10 @@ public class Main {
             System.out.println("2 - Corte de Unhas (+ R$ 15,00)");
             System.out.println("3 - Perfume (+ R$ 10,00)");
             System.out.println("4 - Escovação de Dentes (+ R$ 20,00)");
+            System.out.println("5 - Limpeza de Ouvidos (+ R$ 18,00)");
             System.out.println("0 - Finalizar adicionais");
 
-            opcao = lerInteiro("Escolha um adicional: ", 0, 4);
+            opcao = lerInteiro("Escolha um adicional: ", 0, 5);
 
             if (opcao == 0) {
                 break;
@@ -288,6 +289,10 @@ public class Main {
 
                 case 4:
                     servico = new EscovacaoDentesDecorator(servico);
+                    break;
+
+                case 5:
+                    servico = new LimpezaOuvidosDecorator(servico);
                     break;
             }
 
