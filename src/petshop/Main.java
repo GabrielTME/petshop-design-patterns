@@ -15,6 +15,7 @@ import petshop.decorator.EscovacaoDentesDecorator;
 import petshop.decorator.HidratacaoDecorator;
 import petshop.decorator.LimpezaOuvidosDecorator;
 import petshop.decorator.PerfumeDecorator;
+import petshop.decorator.DesembolarDecorator;
 
 import petshop.factory.BanhoFactory;
 import petshop.factory.ConsultaVeterinariaFactory;
@@ -72,6 +73,8 @@ public class Main {
                 case 5:
                     listarCadastros();
                     break;
+
+                
 
                 case 6:
                     System.out.println("\nEncerrando o sistema Pet Shop...");
@@ -264,9 +267,10 @@ public class Main {
             System.out.println("3 - Perfume (+ R$ 10,00)");
             System.out.println("4 - Escovação de Dentes (+ R$ 20,00)");
             System.out.println("5 - Limpeza de Ouvidos (+ R$ 18,00)");
+            System.out.println("6 - Desembaraçar Pelos (+ R$ 22,00)");
             System.out.println("0 - Finalizar adicionais");
 
-            opcao = lerInteiro("Escolha um adicional: ", 0, 5);
+            opcao = lerInteiro("Escolha um adicional: ", 0, 6);
 
             if (opcao == 0) {
                 break;
@@ -300,6 +304,9 @@ public class Main {
                 case 5:
                     servico = new LimpezaOuvidosDecorator(servico);
                     break;
+                case 6:
+                    servico = new DesembolarDecorator(servico);
+                    break;    
             }
 
             System.out.println("Adicional aplicado com sucesso!");
